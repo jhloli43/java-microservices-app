@@ -1,3 +1,4 @@
+// filepath: service-a-user-management/src/main/java/com/example/usermanagement/controller/UsuarioController.java
 package com.example.usermanagement.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +21,12 @@ public class UsuarioController {
 
     @PostMapping
     public ResponseEntity<String> createUsuario(@RequestBody String usuario) {
-        usuarios.add(usuario);
-        return ResponseEntity.ok("Usuario creado: " + usuario);
-    }
+        if (usuario == null || usuario.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("El nombre de usuario no puede estar vacío");
+        }
+        usuarios.add(usuario.trim());
+        return ResponseEntity.ok("Usuario creado exitosamente: " + usuario);
+    } 
 
     @PutMapping("/{index}")
     public ResponseEntity<String> updateUsuario(@PathVariable int index, @RequestBody String usuario) {
